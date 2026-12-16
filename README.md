@@ -1,4 +1,4 @@
-# PPTskill V4 · Cinematic Consulting
+# PPTskill · Cinematic Consulting
 
 > 让逻辑可推演，让抽象可感知，让结论不可忽视。
 
