@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPTskill · 电影叙事与交互演示"
+  short_description: "将业务内容编排为可讲、可演、可核验的离线 电影叙事与交互演示"
+  default_prompt: "用 $pptskill 把我的材料做成一份可离线放映的 HTML 演示，让观众从真实案例中看清关键判断、证据和边界。"

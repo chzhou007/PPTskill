@@ -1,0 +1,155 @@
+<style>
+.feedbackDemo .fb-plot{position:absolute;left:80px;top:180px;width:1440px;height:620px;display:block}
+.feedbackDemo .fb-plot text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#0f172a;font-size:24px;font-weight:600}
+.feedbackDemo .fb-plot .fb-note{font-size:21px;fill:#52637a;font-weight:500}
+.feedbackDemo .fb-plot .fb-label{font-size:20px;letter-spacing:1px;fill:#52637a}
+.feedbackDemo .fb-plot .fb-head{font-size:36px;font-weight:700}
+.feedbackDemo .fb-plot .fb-value{font-size:28px;font-weight:700}
+.feedbackDemo .fb-plot .fb-blue{fill:#1d4ed8}
+.feedbackDemo .fb-plot .fb-amber{fill:#aa5406}
+.feedbackDemo .fb-plot .fb-green{fill:#087f5b}
+.feedbackDemo .fb-plot .fb-line{fill:none;stroke:#d3deeb;stroke-width:1.5}
+.feedbackDemo .fb-plot .fb-guide{fill:none;stroke:#b9cff4;stroke-width:3.5;stroke-linecap:round}
+.feedbackDemo .fb-plot .fb-progress{fill:none;stroke:#3368df;stroke-width:5;stroke-linecap:round}
+.feedbackDemo .fb-plot .fb-icon{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.feedbackDemo .fb-plot .fb-node{fill:#fff;stroke:currentColor;stroke-width:2.5}
+.feedbackDemo .fb-plot .fb-serial{font:700 20px Consolas,monospace;fill:#1d4ed8}
+</style>
+<section class="scene feedbackDemo" data-title="人工反馈" data-steps="2" data-hold="3200">
+  <header><h1>同一地点的下一件包裹，还要重新核对吗？</h1></header>
+  <svg class="fb-plot" viewBox="0 0 1440 620" role="img" aria-label="北园两件包裹的地址比对。第一件由人工核对，写入本园区别名。第二件匹配后直接分拣，其他园区仍需核对。">
+    <!-- 两条路共用起点和终点。上弧经过人，下弧经过刚写入的记录。 -->
+    <g text-anchor="middle">
+      <ellipse cx="448" cy="254" rx="366" ry="201" fill="none" stroke="#dfe8f6" stroke-width="1.5"/>
+      <ellipse cx="448" cy="254" rx="289" ry="141" fill="#edf4ff" fill-opacity=".42" stroke="#d2e0f5" stroke-width="1.5" stroke-dasharray="3 9"/>
+      <path class="fb-guide" d="M120 254A328 168 0 0 1 776 254"/>
+      <path class="fb-guide" d="M120 254A328 168 0 0 0 776 254"/>
+      <path class="fb-progress" data-fb="first" d="M120 254A328 168 0 0 1 776 254"/>
+      <path class="fb-progress" data-fb="second" d="M120 254A328 168 0 0 0 776 254"/>
+      <g stroke="#4b76d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M-7 -6L1 0L-7 6" transform="translate(248 120.8) rotate(-22)"/>
+        <path d="M-7 -6L1 0L-7 6" transform="translate(648 120.8) rotate(22)"/>
+        <path d="M-7 -6L1 0L-7 6" transform="translate(248 387.2) rotate(22)"/>
+        <path d="M-7 -6L1 0L-7 6" transform="translate(648 387.2) rotate(-22)"/>
+      </g>
+      <text x="152" y="86" class="fb-label">首件 · 未命中</text>
+      <text x="152" y="434" class="fb-label">次件 · 再比对</text>
+      <path data-fb="writeGuide" d="M448 120V388" fill="none" stroke="#087f5b" stroke-opacity=".32" stroke-width="2.5" stroke-dasharray="6 7"/>
+      <path data-fb="write" d="M448 120V388" fill="none" stroke="#087f5b" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M441 367L448 376L455 367" stroke="#087f5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g data-fb="record">
+        <rect x="278" y="197" width="340" height="114" rx="44" fill="#f3f7fd"/>
+        <text x="448" y="237" class="fb-note" data-fb="recordLabel">北园别名库</text>
+        <text x="448" y="280" class="fb-value" data-fb="recordValue">暂无「老仓」记录</text>
+      </g>
+      <g transform="translate(120 254)" color="#1d4ed8">
+        <circle r="44" fill="#e3edff"/><circle r="34" class="fb-node"/>
+        <path class="fb-icon" d="M-16 -9L0 -17L16 -9V9L0 17L-16 9ZM-16 -9L0 0L16 -9M0 0V17M-8 -13L8 -5V2"/>
+        <text x="109" y="9">地址比对</text>
+      </g>
+      <g data-fb="human" transform="translate(448 86)" color="#d97706">
+        <circle r="43" fill="#ffedd5"/><circle r="33" class="fb-node"/>
+        <g class="fb-icon"><circle cx="-4" cy="-9" r="7"/><path d="M-18 14Q-17 1 -4 1Q1 1 4 4M4 11L9 16L19 5"/></g>
+        <text y="-55" class="fb-amber">人工核对</text>
+      </g>
+      <g transform="translate(448 422)" color="#087f5b">
+        <circle r="43" fill="#d9f5eb"/><circle r="33" class="fb-node"/>
+        <g class="fb-icon"><ellipse cy="-11" rx="15" ry="6"/><path d="M-15 -11V11A15 6 0 0 0 15 11V-11M-15 0A15 6 0 0 0 15 0"/></g>
+        <text y="74" class="fb-green">园区别名库</text>
+      </g>
+      <g transform="translate(776 254)" color="#1d4ed8">
+        <circle r="44" fill="#e3edff"/><circle r="34" class="fb-node"/>
+        <path class="fb-icon" d="M-17 14V-6L0 -16L17 -6V14ZM-10 14V-2H10V14M-10 4H10M-10 9H10"/>
+        <text x="-109" y="9" data-fb="destination">分拣站点</text>
+      </g>
+      <circle data-fb="halo" r="44" fill="none" stroke-width="3"/>
+      <g data-fb="parcel" fill="#1d4ed8">
+        <circle r="23" opacity=".17"/><circle r="14" stroke="white" stroke-width="3"/>
+        <text text-anchor="middle" y="6" style="font-size:17px;fill:white;font-weight:700" data-fb="parcelNo">1</text>
+      </g>
+      <g data-fb="mark" fill="#087f5b">
+        <circle r="20" opacity=".14"/><circle r="11" stroke="#fff" stroke-width="2.5"/>
+        <path d="M-4 0L-1 3L5 -4" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <!-- 右侧留存两次处理结果，时间推进不替换前一件的凭据。 -->
+    <path class="fb-line" d="M912 30V488"/>
+    <g transform="translate(965 0)">
+      <text class="fb-label" y="60">两件包裹的面单地址</text>
+      <text class="fb-head" y="119">北园 · 老仓</text>
+      <g transform="translate(318 77)" stroke="#566783">
+        <path stroke-width="3" d="M0 0V44M11 0V44M19 0V44M36 0V44M65 0V44M81 0V44M99 0V44M113 0V44M131 0V44"/>
+        <path stroke-width="6" d="M6 0V44M27 0V44M47 0V44M57 0V44M76 0V44M90 0V44M106 0V44M122 0V44"/>
+        <path stroke-width="1.5" d="M15 0V44M33 0V44M41 0V44M52 0V44M71 0V44M86 0V44M96 0V44M118 0V44M136 0V44"/>
+      </g>
+      <path class="fb-line" d="M0 159H460M0 322H460"/>
+      <text class="fb-serial" y="224">01</text>
+      <text class="fb-value" x="49" y="225" data-fb="firstTitle">等待人工核对</text>
+      <text class="fb-note" x="49" y="272" data-fb="firstDetail">找不到对应站点，先交给分拣员。</text>
+      <text class="fb-serial" y="386">02</text>
+      <text class="fb-value" x="49" y="387" data-fb="secondTitle">下一件也写着「老仓」</text>
+      <text class="fb-note" x="49" y="434" data-fb="secondDetail">能否用上第一件的核对结果？</text>
+    </g>
+    <path class="fb-line" d="M0 528H1440"/>
+    <text class="fb-label fb-blue" x="4" y="587" data-fb="phase">首次比对</text>
+    <path class="fb-line" d="M124 563V593"/>
+    <text class="fb-value" x="157" y="588" data-fb="summary">分拣员要先确认，北园的「老仓」具体指哪座库房。</text>
+  </svg>
+  <aside class="notes">（约 30 秒，两击）两件包裹都写着北园老仓。第一件查不到，得请分拣员来核对。第一击，沿上弧看，分拣员确认老仓就是 2 号库。看绿色回写，只在北园新增这一条别名。第二击，再看下弧，同样的地址命中刚才的记录，第二件直接分到 2 号库。换成南园的老仓，还得重新核对。</aside>
+</section>
+<script>
+registerScene('feedbackDemo',root=>{
+  const parts = Object.fromEntries([...root.querySelectorAll('[data-fb]')].map(el=>[el.dataset.fb,el]));
+  const {first,second,write,parcel,mark,halo} = parts;
+  const lengths = [first,second,write].map(p=>p.getTotalLength());
+  const ramp = (v,start,end)=>Math.min(1,Math.max(0,(v-start)/(end-start)));
+  const ease = u=>u*u*(3-2*u);
+  const position = (el,p)=>el.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  const text = (key,value,color='')=>{
+    const el=parts[key];
+    if(el.textContent!==value) el.textContent=value;
+    el.style.fill=color;
+  };
+  const blue='#1d4ed8', green='#087f5b', amber='#aa5406';
+  let last='';
+  return ({time,step,elapsed,still})=>{
+    // 只从当前一拍算位置和结果。跳转、回退或打印无须走完此前的动画。
+    const t=still||step===0?3200:Math.min(3200,Math.max(0,elapsed));
+    if(last===step+'-'+t) return;
+    last=step+'-'+t;
+    const round2=step===2, firstDone=round2||step===1&&t>=2820;
+    const confirmed=round2||step===1&&t>=1590, secondDone=round2&&t>=2820;
+    const route=.5*(ease(ramp(t,0,1070))+ease(ramp(t,1690,2820)));
+    const back=round2?1:step===1?ease(ramp(t,1620,2820)):0;
+    const paths=[round2?1:step===1?route:0,round2?route:0,back];
+    [first,second,write].forEach((p,i)=>{
+      p.style.strokeDasharray=lengths[i]+' '+lengths[i];
+      p.style.strokeDashoffset=(1-paths[i])*lengths[i];
+      p.style.opacity=paths[i]===0 ? 0 : (i===0 && round2 ? .4 : 1);
+    });
+    const index=round2?1:0;
+    const at=(round2?second:first).getPointAtLength(route*lengths[index]);
+    position(parcel,at);
+    parcel.style.opacity=step===0?0:Math.min(ramp(t,0,130),1-ramp(t,935,1070)+ramp(t,1690,1825),1-ramp(t,2690,2820));
+    text('parcelNo',round2?'2':'1','#fff');
+    position(mark,write.getPointAtLength(back*lengths[2]));
+    mark.style.opacity=round2?0:Math.min(ramp(back,0,.1),1-ramp(back,.9,1));
+    const mid=t<2550, pulse=step===0?1:ramp(t,mid?940:2640,mid?1690:3200);
+    position(halo,mid?{x:448,y:round2?422:86}:{x:776,y:254});
+    halo.setAttribute('r',43+11*pulse);
+    halo.setAttribute('stroke',mid?(round2?green:'#d97706'):blue);
+    halo.style.opacity=pulse>0?1-pulse:0;
+    parts.record.style.opacity=step===1?1-ramp(t,1460,1710)+ramp(t,2670,2970):1;
+    const written=round2||step===1&&t>=2650;
+    text('recordLabel',written?'已写入 1 条别名':'北园别名库',written?green:'');
+    text('recordValue',written?'北园 · 老仓 → 2 号库':'暂无「老仓」记录',written?green:'');
+    text('destination',confirmed?'2 号库':'分拣站点',confirmed?blue:'');
+    text('firstTitle',confirmed?'人工确认 · 2 号库':step===1?'分拣员核对中':'等待人工核对',amber);
+    text('firstDetail',firstDone?'已新增一条别名，仅在北园生效。':confirmed?'正在把确认结果写入北园别名库。':'找不到对应站点，先交给分拣员。');
+    text('secondTitle',secondDone?'自动分拣 · 2 号库':round2?(t>=1070?'命中已确认的别名':'比对园区和别名'):'下一件也写着「老仓」',secondDone?blue:'');
+    text('secondDetail',secondDone?'复用首件的记录，无需再次核对。':round2?'园区和别名都要与记录一致。':firstDone?'同一园区，同一个别名。':'能否用上第一件的核对结果？');
+    text('phase',secondDone?'适用范围':round2?'再次比对':firstDone?'确认入库':'首次比对',firstDone&&!round2?green:blue);
+    text('summary',secondDone?'北园的「老仓」可以直接分拣。换成南园的「老仓」，仍需人工核对。':round2?'第二件查询同一张别名表，看看这次能否找到站点。':firstDone?'分拣员确认一次，北园的下一件包裹就有了可查的记录。':'分拣员要先确认，北园的「老仓」具体指哪座库房。');
+  };
+});
+</script>

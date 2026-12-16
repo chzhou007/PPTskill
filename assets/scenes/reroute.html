@@ -1,0 +1,140 @@
+<style>
+.routeDemo .map{position:absolute;left:80px;top:158px;width:1440px;height:490px}
+.routeDemo .map text{font:650 24px "Microsoft YaHei",sans-serif;fill:#193458}
+.routeDemo .map .status{font-size:21px;fill:currentColor}
+.routeDemo .trail{display:flex;position:absolute;left:80px;top:667px;width:1440px;border-top:2px solid #ccd9ec}
+.routeDemo .trail>div{width:33.3333%;padding:24px 0 0 60px;color:#52647e;position:relative}
+.routeDemo .trail i{position:absolute;left:0;top:25px;font:700 24px/40px Consolas,monospace;color:#6781a4}
+.routeDemo .trail b{display:block;font-size:28px}
+.routeDemo .trail p{font-size:23px;margin:13px 0 0}
+.routeDemo .trail .done b,.routeDemo .trail .done i{color:#087f5b}
+.routeDemo .trail .now b,.routeDemo .trail .now i{color:#1d4ed8}
+.routeDemo .trail .now:before,.routeDemo .trail .done:before{content:"";position:absolute;top:-3px;left:0;width:92%;height:4px;background:#1d4ed8}
+.routeDemo .trail .done:before{background:#0d9976}
+.routeDemo .ticket{position:absolute;top:78px;right:80px;color:#1849b7;background:#ebf1ff;border:1.5px solid #b7cdf9;font-size:21px;padding:12px 20px;font-weight:600}
+.routeDemo .ticket:hover{background:#dfeaff}
+</style>
+<section class="scene routeDemo" data-title="事件回放" data-steps="3" data-hold="1300,2000,2700">
+<header><h1>西站临时停运，这件包裹如何送到北园？</h1></header>
+<button class="ticket" data-zoom=".routeRecord">查看运单 A17　↗</button>
+<template class="routeRecord">
+<table><caption>模拟运单 A17　/　发往北园</caption>
+<tr><th>时间</th><th>操作记录</th><th>经办方</th></tr>
+<tr><td>09:00</td><td>西站暂停收件，包裹留在分拣中心</td><td>西站</td></tr>
+<tr><td>09:04</td><td>南站确认接收，改派运单</td><td>调度中心</td></tr>
+<tr><td>09:26</td><td>完成中转扫描</td><td>南站</td></tr>
+<tr><td>10:05</td><td>收件人签收</td><td>北园</td></tr>
+</table>
+</template>
+<svg class="map" viewBox="0 0 1440 490" role="img" aria-label="A17 从分拣中心出发，西站停运后可改经南站前往北园">
+  <defs>
+    <pattern id="streets" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 22 44 0 88 22 44 44Z" stroke="#abc1e1" fill="none" stroke-width=".9"/>
+    </pattern>
+    <radialGradient id="haze"><stop stop-color="white"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="fadeMap"><ellipse cx="720" cy="252" rx="810" ry="268" fill="url(#haze)"/></mask>
+    <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c7daf9"/></linearGradient>
+    <g id="depot">
+      <path d="M-96 -5 0 -51 96 -5 0 44Z" fill="#94accb" opacity=".16" transform="translate(4 7)"/>
+      <path d="M-97 -6 0 41 97 -6V2L0 50 -97 2Z" fill="#c7d8ef"/>
+      <path d="M-97 -6 0 -52 97 -6 0 41Z" fill="#fdfefe" stroke="#abc3e4" stroke-width="1.5"/>
+      <path d="M-64 -60 0 -28V25L-64 -7Z" fill="url(#steel)" stroke="#a4bee3"/>
+      <path d="M0 -28 62 -59V-6L0 25Z" fill="#bed2ef" stroke="#a0bbdf"/>
+      <path d="M-68 -65 0 -99 66 -66 0 -32Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M-68 -65 0 -32 66 -66V-56L0 -23 -68 -56Z" fill="currentColor"/>
+      <path d="M0 -32 66 -66V-56L0 -23Z" fill="#061c62" opacity=".26"/>
+      <path d="M-51 -64 0 -89 49 -65 0 -41Z" fill="white" fill-opacity=".16" stroke="#fff" stroke-opacity=".44"/>
+      <path d="M-25 -66H25 M0 -78V-54" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95" transform="rotate(-26) skewX(36) scale(.65 .7)"/>
+      <path d="M-51 -1V-32L-15 -14V18Z" fill="#4f709b"/>
+      <path d="M-49 -26 -17 -10 M-49 -20 -17 -4 M-49 -14 -17 2" stroke="#a7c4eb" stroke-width="3"/>
+      <path d="M12 -17 52 -37M12 -4 52 -24" stroke="#729acf" stroke-width="6" stroke-dasharray="11 5"/>
+    </g>
+    <g id="boxA17" stroke-linejoin="round" stroke-width="2">
+      <path d="M-21 0 0 -11 21 0 0 11Z" fill="#fff5cf" stroke="#d48a18"/>
+      <path d="M-21 0 0 11V34L-21 23Z" fill="#ffcb6b" stroke="#d48a18"/>
+      <path d="M21 0 0 11V34L21 23Z" fill="#ed941f" stroke="#cb7008"/>
+      <path d="M-11 -5 11 6V16" fill="none" stroke="white" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="1440" height="490" fill="url(#streets)" mask="url(#fadeMap)"/>
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#dbe5f2" stroke-width="17">
+      <path id="west" d="M200 235C370 235 465 104 720 104S1070 235 1240 235"/>
+      <path id="south" d="M200 235C370 235 465 385 720 385S1070 235 1240 235"/>
+    </g>
+    <use href="#west" class="westWay" stroke="#376aed" stroke-width="4" stroke-dasharray="11 9"/>
+    <use href="#south" class="southWay" stroke="#91a7c4" stroke-width="4" stroke-dasharray="11 9"/>
+    <use href="#south" class="covered" stroke="#1d4ed8" stroke-width="5"/>
+    <g class="direction" stroke-width="4"><path d="M-9 -8 0 0 -9 8"/><path d="M-9 -8 0 0 -9 8"/></g>
+  </g>
+  <g transform="translate(168 226) scale(1.12)" color="#285cd6"><use href="#depot"/></g>
+  <g class="westHub" color="#2b64dc"><use href="#depot" x="720" y="104"/></g>
+  <g class="southHub" color="#8ba6ce"><use href="#depot" x="720" y="385"/></g>
+  <g class="receiver" color="#859fc3"><use href="#depot" x="1272" y="226"/></g>
+  <g text-anchor="middle"><text x="168" y="324">分拣中心</text><text x="720" y="190">西站</text><text x="720" y="474">南站</text><text x="1272" y="324">北园</text></g>
+  <g class="block" color="#b42332"><circle cx="781" cy="47" r="20" fill="#d93341"/><path d="M771 47h20" stroke="white" stroke-linecap="round" stroke-width="5"/><text class="status" x="814" y="54">暂停收件</text></g>
+  <g class="approved" color="#087f5b"><circle cx="781" cy="322" r="20" fill="#0b986e"/><path d="m771 322 7 7 13-14" stroke="white" fill="none" stroke-width="4"/><text class="status" x="814" y="329">可以中转</text></g>
+  <g class="delivered" color="#087f5b"><text x="1272" y="80" text-anchor="middle" class="status">10:05　已签收</text></g>
+  <circle class="pulse" fill="none" stroke-width="3"/>
+  <g class="pin"><ellipse cx="0" cy="3" rx="27" ry="8" fill="#345695" opacity=".18"/><use href="#boxA17" y="-36"/><text x="0" y="-62" text-anchor="middle" style="font:700 22px Consolas;fill:#103d98">A17</text></g>
+</svg>
+<div class="trail">
+  <div><i>01</i><b>西站状态</b><p>等待接收通知</p></div>
+  <div><i>02</i><b>线路选择</b><p>核对备用站点</p></div>
+  <div><i>03</i><b>送达确认</b><p>以签收记录为准</p></div>
+</div>
+<aside class="notes">先看黄色的 A17。分拣中心原计划经西站送到北园。
+第一击　西站暂停收件。注意，包裹还在原地。
+第二击　南站确认可接收，调度中心才修改运单。蓝线变化代表路线改变。
+第三击　包裹经南站中转，到北园签收。需要查证时，点开右上角的模拟运单。</aside>
+</section>
+<script>
+registerScene('routeDemo',root=>{
+  const q=s=>root.querySelector(s), nodes=[...root.querySelectorAll('.trail div')];
+  const route=q('#south'), len=route.getTotalLength(), icon=q('.pin'), pulse=q('.pulse');
+  const items=[['等待接收通知','09:00　停运，包裹暂留分拣中心'],['核对备用站点','09:04　南站确认接收，改派完成'],['以签收记录为准','10:05　经南站中转，北园已签收']];
+  const limit=x=>Math.max(0,Math.min(1,x));
+  const pos=t=>route.getPointAtLength(t*len);
+  const dirs=[...q('.direction').children];
+  let oldKey='';
+  return ({step,elapsed,still,time})=>{
+    const t=still?3000:elapsed;
+    const alarm=step>1||step===1&&t>=430, approve=step>2||step===2&&t>=660;
+    const arrived=step===3&&t>=2280;
+    const key=[step,alarm,approve,arrived].join('/');
+    if (oldKey!==key){
+      oldKey=key;
+      q('.westHub').style.color=alarm?'#ce4855':'#285cd6';
+      q('.southHub').style.color=approve?'#285cd6':'#8ba6ce';
+      q('.receiver').style.color=arrived?'#0b986e':'#859fc3';
+      q('.westWay').style.stroke=alarm?'#da8890':'#376aed';
+      q('.southWay').style.stroke=approve?'#749ef2':'#91a7c4';
+      q('.block').style.opacity=+alarm;q('.approved').style.opacity=+approve;q('.delivered').style.opacity=+arrived;
+      nodes.forEach((el,i)=>{
+        const done=[alarm,approve,arrived][i];
+        el.className=done?'done':i===step-1?'now':'';
+        el.querySelector('p').textContent=items[i][+done];
+      });
+    }
+    const progress=step===3?(t<1050 ? .5*limit(t/1050) : .5+.5*limit((t-1300)/980)):0;
+    const w=pos(.055+.89*progress);
+    icon.setAttribute('transform','translate('+w.x+' '+w.y+')');
+    const fraction=step===2?limit((t-660)/1270):+(step>2);
+    q('.covered').setAttribute('stroke-dasharray',(fraction*len)+' '+(len+1));
+    q('.covered').style.opacity=+!!fraction;
+    const arrowPath=approve?route:q('#west');
+    q('.direction').style.stroke=approve?'#123486':'#3262cf';
+    q('.direction').style.opacity=+(approve||!alarm);
+    dirs.forEach((el,i)=>{
+      const d=(.16+i*.5+(still ? .1 : (time%3300)/3300*.18))*arrowPath.getTotalLength();
+      const p=arrowPath.getPointAtLength(d), p2=arrowPath.getPointAtLength(d+2);
+      el.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI+')');
+    });
+    const u=step===3?limit((t-2180)/520):limit((t%1300)/1300);
+    const [x,y]=[[168,220],[720,93],[720,376],[1272,220]][step];
+    pulse.setAttribute('cx',x);pulse.setAttribute('cy',y);pulse.setAttribute('r',64+u*78);
+    pulse.setAttribute('stroke',step===1?'#db243a':step===3?'#059669':'#2864dd');
+    pulse.style.opacity=still||t>=[1300,1300,1300,2700][step]||step===3&&t<2180?0:.56*(1-u);
+  }
+});
+</script>

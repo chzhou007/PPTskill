@@ -1,0 +1,193 @@
+<style>
+.hubDemo .hub-map { position:absolute; left:80px; top:180px; width:1440px; height:620px; }
+.hubDemo .hub-map canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.hubDemo .hub-core { position:absolute; left:50%; top:79px; width:396px; height:396px; transform:translateX(-50%); }
+.hubDemo .hub-core strong { position:absolute; top:calc(100% + 30px); width:100%; text-align:center; font-size:42px; line-height:1.4; color:#153d9d; letter-spacing:2px; }
+.hubDemo .hub-side { position:absolute; width:250px; top:7px; color:#1d4ed8; }
+.hubDemo .hub-in { left:28px; }
+.hubDemo .hub-out { right:28px; color:#7c3aed; }
+.hubDemo .hub-port { position:relative; display:flex; align-items:center; height:180px; gap:17px; }
+.hubDemo .hub-out .hub-port { justify-content:flex-end; }
+.hubDemo .hub-port + .hub-port::before { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:#dbe3ef; }
+.hubDemo .hub-port b { font-size:32px; color:#0f172a; font-weight:650; line-height:1.5; }
+.hubDemo .hub-port svg { width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.hubDemo .hub-port i { position:absolute; right:0; width:14px; height:14px; border:3px solid currentColor; border-radius:50%; background:#fff; box-shadow:0 0 0 6px #1d4ed811; }
+.hubDemo .hub-out i { left:0; box-shadow:0 0 0 6px #7c3aed11; }
+</style>
+<section class="scene hubDemo" data-title="双向调度">
+  <header><h1>调度中心如何把站点变化传给沿途各方？</h1></header>
+  <div class="hub-map">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hub-side hub-in" role="group" aria-label="汇入调度中心">
+      <div class="hub-port">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14V5h9m22 0h9v9M4 34v9h9m22 0h9v-9M11 17l13-7 13 7v14l-13 7-13-7zM11 17l13 7 13-7M24 24v14M18 14l13 7"/></svg>
+        <b>包裹扫描</b><i></i>
+      </div>
+      <div class="hub-port">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V17L24 6l19 11v23H5ZM15 40V23h18v17M15 29h18M15 35h18M21 15h6"/></svg>
+        <b>站点状态</b><i></i>
+      </div>
+      <div class="hub-port">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 17a18 18 0 1 1 0 16M26 13v12l8 4M3 22h12M6 28h7"/></svg>
+        <b>线路时效</b><i></i>
+      </div>
+    </div>
+    <div class="hub-core"><strong>调度中心</strong></div>
+    <div class="hub-side hub-out" role="group" aria-label="从调度中心发出">
+      <div class="hub-port">
+        <i></i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="38" r="5"/><path d="M14 38h21a7 7 0 0 0 0-14H13a7 7 0 0 1 0-14h25m-7-6 7 6-7 6"/></svg>
+        <b>更新路线</b>
+      </div>
+      <div class="hub-port">
+        <i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v4M7 35l4-7v-6a13 13 0 0 1 26 0v6l4 7H7ZM19 40q5 7 10 0M5 18q1-7 6-10m32 10q-1-7-6-10"/></svg>
+        <b>通知站点</b>
+      </div>
+      <div class="hub-port">
+        <i></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20a18 18 0 0 1 33-6l2 4m0-11v11H30m12 10A18 18 0 0 1 9 34l-2-4m0 11V30h11M16 24l6 6 10-11"/></svg>
+        <b>同步进度</b>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">沿蓝线看，包裹扫描、站点状态和线路时效一起汇入调度中心。站点有变化时，调度中心沿紫线更新路线、通知站点，并同步进度。</aside>
+</section>
+<script>
+registerScene('hubDemo', root => {
+  const canvas = root.querySelector('.hub-map canvas'), ctx = canvas.getContext('2d');
+  const tau = Math.PI * 2, blue = '#1d4ed8', purple = '#7c3aed';
+  let w, h, cx, cy, radius, paths, layoutKey;
+
+  // 从真实端点反算逻辑坐标，舞台缩放不影响连线。
+  function measure() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
+    w = canvas.offsetWidth; h = canvas.offsetHeight;
+    const scale = rect.width / w, density = Math.max(1, Math.min(2, scale * (window.devicePixelRatio || 1)));
+    const key = [w, h, scale, density, document.fonts?.status].join('/');
+    if (key === layoutKey) return true;
+    layoutKey = key;
+    canvas.width = Math.round(w * density); canvas.height = Math.round(h * density);
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+    function center(el) {
+      const r = el.getBoundingClientRect();
+      return [(r.left + r.width/2 - rect.left) / scale, (r.top + r.height/2 - rect.top) / scale, r.width / scale / 2];
+    }
+    [cx, cy, radius] = center(root.querySelector('.hub-core'));
+    paths = Array.from(root.querySelectorAll('.hub-port i'), (port, index) => {
+      const [x, y] = center(port), incoming = !!port.closest('.hub-in');
+      const offset = Math.max(-.84, Math.min(.84, (y - cy) / radius * .66));
+      const edge = [cx + (incoming ? -1 : 1) * radius * Math.sqrt(1 - offset * offset), cy + radius * offset];
+      const [ax, ay] = incoming ? [x, y] : edge, [bx, by] = incoming ? edge : [x, y];
+      const dx = (bx-ax) * .48;
+      const curve = new Path2D();
+      curve.moveTo(ax, ay); curve.bezierCurveTo(ax+dx, ay, bx-dx, by, bx, by);
+      const at = t => {
+        const u = 1 - t;
+        return [u*u*u*ax + 3*u*u*t*(ax+dx) + 3*u*t*t*(bx-dx) + t*t*t*bx, ay + (by-ay)*t*t*(3-2*t)];
+      };
+      return {curve, at, color:incoming ? blue : purple, delay:index % 3 * 360 + (incoming ? 0 : 1800)};
+    });
+    return true;
+  }
+
+  function dot(x, y, r, color) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, tau); ctx.fillStyle = color; ctx.fill();
+  }
+  function route({curve, at, color, delay}, time, still) {
+    ctx.strokeStyle = color + '60'; ctx.lineWidth = 2.8; ctx.stroke(curve);
+    // 箭头独立于流光，停帧或纸面仍可读取方向。
+    const [x,y] = at(.83), [x0,y0] = at(.81);
+    ctx.save(); ctx.translate(x,y); ctx.rotate(Math.atan2(y-y0,x-x0));
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(10,0); ctx.lineTo(-8,7); ctx.lineTo(-5,0); ctx.lineTo(-8,-7); ctx.fill(); ctx.restore();
+    if (still || time < delay) return;
+    const phase = ((time-delay) % 3600) / 1650;
+    if (phase > 1) return;
+    ctx.save();
+    const intensity = Math.min(1, phase*10, (1-phase)*10);
+    for (let i=14; i>=0; i--) {
+      const u = phase - i * .013;
+      if (u < 0) continue;
+      ctx.globalAlpha = intensity * (1-i/15) * .62;
+      dot(...at(u), 5-i*.26, color);
+    }
+    ctx.globalAlpha = intensity;
+    dot(...at(phase), 12, color+'22'); dot(...at(phase), 6, color); dot(...at(phase), 2.6, '#fff');
+    ctx.restore();
+  }
+
+  // 确定性球面采样，拓扑固定，逐帧只更新三维投影。
+  const count = 520, points = [], edges = [];
+  for (let i=0; i<count; i++) {
+    const y = 1 - 2*(i+.5)/count, r = Math.sqrt(1-y*y), a = i * Math.PI * (3-Math.sqrt(5));
+    const p = {x:r*Math.cos(a), y, z:r*Math.sin(a)};
+    for (const q of points) {
+      if ((p.x-q.x)**2 + (p.y-q.y)**2 + (p.z-q.z)**2 < .0305) edges.push([p,q]);
+    }
+    points.push(p);
+  }
+  function mesh(time) {
+    const a = time * .00016 + .7, c = Math.cos(a), s = Math.sin(a);
+    const tilt = .36, ct = Math.cos(tilt), st = Math.sin(tilt);
+    for (const p of points) {
+      const x = p.x*c + p.z*s, z = p.z*c - p.x*s;
+      p.depth = p.y*st + z*ct;
+      const k = radius * Math.sqrt(15) / (4 - p.depth);
+      p.u = x*k; p.v = (p.y*ct - z*st)*k;
+    }
+    // 远侧淡化，近侧网格和节点逐级提亮。
+    for (let layer=0; layer<5; layer++) {
+      ctx.beginPath();
+      for (const [p,q] of edges) {
+        if (Math.floor((2+p.depth+q.depth)*1.25) !== layer) continue;
+        ctx.moveTo(p.u,p.v); ctx.lineTo(q.u,q.v);
+      }
+      ctx.lineWidth = .6 + layer*.18;
+      ctx.strokeStyle = ['#cdeaff15','#cdeaff24','#cdeaff45','#bde8ff70','#bde8ff99'][layer]; ctx.stroke();
+      ctx.beginPath();
+      for (const p of points) {
+        if (Math.floor((1+p.depth)*2.5) !== layer) continue;
+        const r = .65 + layer*.49;
+        ctx.moveTo(p.u+r,p.v); ctx.arc(p.u,p.v,r,0,tau);
+      }
+      ctx.fillStyle = ['#a7d9ff38','#a7d9ff66','#a7d9ffad','#d0f3ffef','#fff'][layer]; ctx.fill();
+    }
+  }
+  function orbit(time, front, angle, size, speed, phase) {
+    const a = radius*size, b = radius*.3, start = front ? 0 : Math.PI;
+    ctx.save(); ctx.rotate(angle);
+    ctx.beginPath(); ctx.ellipse(0,0,a,b,0,start,start+Math.PI);
+    ctx.lineWidth = front ? 1.9 : 1.2;
+    const line = ctx.createLinearGradient(-a,0,a,0);
+    line.addColorStop(0, '#4178ed80'); line.addColorStop(.5, front ? '#b7f1ffca' : '#4178ed55'); line.addColorStop(1, '#7658e995');
+    ctx.strokeStyle = line; ctx.stroke();
+    const u = time*speed+phase;
+    if ((Math.sin(u)>0) === front) {
+      const x = a*Math.cos(u), y = b*Math.sin(u);
+      dot(x,y,12,'#55a5ff48'); dot(x,y,6,'#3c82ff'); dot(x,y,3.5,'#fff');
+    }
+    ctx.restore();
+  }
+  function globe(time) {
+    ctx.save(); ctx.translate(cx,cy);
+    const r = radius;
+    const halo = ctx.createRadialGradient(0,8,r*.8,0,8,r*1.35);
+    halo.addColorStop(0,'#1e60cd55'); halo.addColorStop(1,'#4485ff00'); dot(0,8,r*1.35,halo);
+    const rings = front => {
+      orbit(time, front, -.31, 1.35, .00047, .6);
+      orbit(time, front, .25, 1.26, -.00036, 3.3);
+    };
+    rings(false);
+    const body = ctx.createRadialGradient(-r*.36,-r*.43,0,0,0,r);
+    body.addColorStop(0,'#559cff'); body.addColorStop(.42,'#2267e9'); body.addColorStop(.82,'#163fad');
+    body.addColorStop(.96,'#173fbd'); body.addColorStop(1,'#74c5ff');
+    dot(0,0,r,body); mesh(time); rings(true);
+    ctx.restore();
+  }
+  return ({time, still}) => {
+    if (!measure()) return;
+    ctx.clearRect(0,0,w,h);
+    for (const path of paths) route(path, time, still);
+    globe(still ? 2400 : time);
+  };
+});
+</script>
